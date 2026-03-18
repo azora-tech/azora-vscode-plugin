@@ -1,0 +1,705 @@
+{
+  "Function": {
+    "prefix": "func",
+    "body": [
+      "func ${1:name}(${2:params}): ${3:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Function declaration"
+  },
+  "Function with expression body": {
+    "prefix": "funce",
+    "body": "func ${1:name}(${2:params}): ${3:ReturnType} = ${0}",
+    "description": "Function with expression body"
+  },
+  "Generic Function": {
+    "prefix": "funcg",
+    "body": [
+      "func<${1:T}> ${2:name}(${3:params}): ${4:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Generic function declaration"
+  },
+  "Generic Function with constraint": {
+    "prefix": "funcgw",
+    "body": [
+      "func<${1:T}> ${2:name}(${3:params}): ${4:ReturnType} where ${1:T}: ${5:Spec} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Generic function with where constraint"
+  },
+  "Generic Function varargs": {
+    "prefix": "funcv",
+    "body": [
+      "func<${1:T}...> ${2:name}(${3:params}): ${4:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Generic variadic function"
+  },
+  "Expose function": {
+    "prefix": "efunc",
+    "body": [
+      "expose func ${1:name}(${2:params}): ${3:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Exposed (public) function"
+  },
+  "Pack": {
+    "prefix": "pack",
+    "body": [
+      "pack ${1:Name} {",
+      "\t${2:field}: ${3:Type}",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Pack (struct) declaration"
+  },
+  "Pack with impl": {
+    "prefix": "packi",
+    "body": [
+      "pack ${1:Name} {",
+      "\t${2:field}: ${3:Type}",
+      "}",
+      "",
+      "impl ${1:Name} {",
+      "\timpl ctor(${2:field}: ${3:Type}) {",
+      "\t\tself.${2:field} = ${2:field}",
+      "\t}",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Pack with implementation block"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:Variant1},",
+      "\t${3:Variant2}",
+      "}"
+    ],
+    "description": "Enum declaration"
+  },
+  "Slot": {
+    "prefix": "slot",
+    "body": [
+      "slot ${1:Name} {",
+      "\t${2:Variant1}(${3:field}: ${4:Type})",
+      "\t${5:Variant2}",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Slot (tagged union) declaration"
+  },
+  "Impl": {
+    "prefix": "impl",
+    "body": [
+      "impl ${1:TypeName} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Implementation block"
+  },
+  "Impl for spec": {
+    "prefix": "implfor",
+    "body": [
+      "impl ${1:Spec} for ${2:Type} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Spec implementation"
+  },
+  "Impl ctor": {
+    "prefix": "ctor",
+    "body": [
+      "impl ctor(${1:params}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Constructor implementation"
+  },
+  "Impl dtor": {
+    "prefix": "dtor",
+    "body": [
+      "impl dtor() {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Destructor implementation"
+  },
+  "Impl operator": {
+    "prefix": "oper",
+    "body": [
+      "impl oper${1|+,-,*,/,%,==,!=,<,>,<=,>=,[]|}(${2:other}: ${3:Self}): ${4:Self} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Operator overload implementation"
+  },
+  "Scope": {
+    "prefix": "scope",
+    "body": [
+      "scope ${1:Name} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Scope (namespace) declaration"
+  },
+  "Expose scope": {
+    "prefix": "escope",
+    "body": [
+      "expose scope ${1:Name} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Exposed scope (namespace)"
+  },
+  "Spec": {
+    "prefix": "spec",
+    "body": [
+      "spec ${1:Name} {",
+      "\tfunc ${2:method}(${3:params}): ${4:ReturnType}",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Spec (trait/interface) declaration"
+  },
+  "Fail set": {
+    "prefix": "fail",
+    "body": [
+      "fail ${1:ErrorName} {",
+      "\t${2:Variant1},",
+      "\t${3:Variant2}",
+      "}"
+    ],
+    "description": "Fail (error set) declaration"
+  },
+  "Task": {
+    "prefix": "task",
+    "body": [
+      "task ${1:name}(${2:params}): ${3:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Task (async function) declaration"
+  },
+  "Flow": {
+    "prefix": "flow",
+    "body": [
+      "flow ${1:name}(${2:params}): ${3:YieldType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Flow (generator) declaration"
+  },
+  "Hook": {
+    "prefix": "hook",
+    "body": [
+      "hook ${1:name}() {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Hook declaration"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": [
+      "test \"${1:description}\" {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Test declaration"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If-Else": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2}",
+      "} else {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If-else statement"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} in ${2:0..n} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "For-in loop"
+  },
+  "For with index": {
+    "prefix": "forwith",
+    "body": [
+      "for ${1:item} in ${2:collection} with ${3:idx} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "For loop with index"
+  },
+  "For with step": {
+    "prefix": "forby",
+    "body": [
+      "for ${1:x} by ${2:2} in ${3:range} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "For loop with step"
+  },
+  "For reverse": {
+    "prefix": "forrev",
+    "body": [
+      "for ${1:x} in reverse ${2:collection} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Reverse for loop"
+  },
+  "Async for": {
+    "prefix": "asyncfor",
+    "body": [
+      "async for ${1:item} in ${2:flow} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Async for loop"
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Loop": {
+    "prefix": "loop",
+    "body": [
+      "loop {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Infinite loop"
+  },
+  "When": {
+    "prefix": "when",
+    "body": [
+      "when ${1:value} {",
+      "\t${2:.Variant1} -> ${3:result1}",
+      "\t${4:.Variant2} -> ${5:result2}",
+      "\t${0}",
+      "}"
+    ],
+    "description": "When (match) expression"
+  },
+  "Solo": {
+    "prefix": "solo",
+    "body": [
+      "solo ${1:Name} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Solo (singleton) declaration"
+  },
+  "View": {
+    "prefix": "view",
+    "body": [
+      "view ${1:Name}(${2:params}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "View (reactive component) declaration"
+  },
+  "View with rem and effect": {
+    "prefix": "viewfull",
+    "body": [
+      "view ${1:Name}(${2:params}) {",
+      "\trem ${3:state}: ${4:Type} = ${5:initialValue}",
+      "",
+      "\teffect ${3:state} {",
+      "\t\t${6:// side effect on state change}",
+      "\t}",
+      "",
+      "\tColumn(Modifier.padding(16)) {",
+      "\t\t${0}",
+      "\t}",
+      "}"
+    ],
+    "description": "View with reactive state and side effects"
+  },
+  "Rem": {
+    "prefix": "rem",
+    "body": "rem ${1:name}: ${2:Type} = ${3:value}",
+    "description": "Reactive state declaration"
+  },
+  "Effect": {
+    "prefix": "effect",
+    "body": [
+      "effect ${1:varName} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Side effect block"
+  },
+  "NavHost": {
+    "prefix": "navhost",
+    "body": [
+      "NavHost(startRoute: \"${1:home}\") {",
+      "\troute(\"${2:home}\") {",
+      "\t\t${3:HomePage}()",
+      "\t}",
+      "\troute(\"${4:about}\") {",
+      "\t\t${5:AboutPage}()",
+      "\t}",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Navigation host with routes"
+  },
+  "Decorator": {
+    "prefix": "deco",
+    "body": [
+      "deco ${1:Name} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Decorator declaration"
+  },
+  "Assert": {
+    "prefix": "assert",
+    "body": "assert ${1:condition} { \"${0}\" }",
+    "description": "Assertion"
+  },
+  "Contract in": {
+    "prefix": "cin",
+    "body": "in { assert ${1:condition} { \"${0}\" } }",
+    "description": "Precondition contract"
+  },
+  "Contract out": {
+    "prefix": "cout",
+    "body": "out { ${1:r} -> assert ${2:condition} { \"${0}\" } }",
+    "description": "Postcondition contract"
+  },
+  "Function with contracts": {
+    "prefix": "funccontract",
+    "body": [
+      "func ${1:name}(${2:params}): ${3:ReturnType} {",
+      "\tin { assert ${4:precondition} { \"${5:message}\" } }",
+      "\tout { ${6:r} -> assert ${7:postcondition} { \"${8:message}\" } }",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Function with in/out contracts"
+  },
+  "Use scope": {
+    "prefix": "usescope",
+    "body": "use scope ${0:std}",
+    "description": "Scope import"
+  },
+  "Use module": {
+    "prefix": "use",
+    "body": "use ${0:module.path}",
+    "description": "Module import"
+  },
+  "Use scope grouped": {
+    "prefix": "useg",
+    "body": "use scope ${1:std}::{${2:math}, ${3:io}}",
+    "description": "Grouped scope import"
+  },
+  "Use wildcard": {
+    "prefix": "usew",
+    "body": "use ${1:pages}.*",
+    "description": "Wildcard import"
+  },
+  "Package": {
+    "prefix": "package",
+    "body": "package ${0:name}",
+    "description": "Package declaration"
+  },
+  "Bridge block": {
+    "prefix": "bridge",
+    "body": [
+      "bridge .${1|C,OBJC,JVM,JS,CS,PY|} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Bridge (FFI) block"
+  },
+  "Bridge function": {
+    "prefix": "bridgefunc",
+    "body": "bridge ${1:name}(${2:params}): ${3:ReturnType}",
+    "description": "Bridge (FFI) function declaration"
+  },
+  "Main function": {
+    "prefix": "main",
+    "body": [
+      "func main() {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Main entry point"
+  },
+  "Wrap": {
+    "prefix": "wrap",
+    "body": [
+      "wrap ${1:Name} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Wrap (DI container) declaration"
+  },
+  "Infx": {
+    "prefix": "infx",
+    "body": [
+      "infx ${1:Type}.${2:name}(${3:params}): ${4:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Infix extension function"
+  },
+  "Prop": {
+    "prefix": "prop",
+    "body": "prop ${1:name}: ${2:Type} = ${0}",
+    "description": "Computed property"
+  },
+  "Var": {
+    "prefix": "var",
+    "body": "var ${1:name}: ${2:Type} = ${0}",
+    "description": "Mutable variable declaration"
+  },
+  "Fin": {
+    "prefix": "fin",
+    "body": "fin ${1:name}: ${2:Type} = ${0}",
+    "description": "Immutable variable declaration"
+  },
+  "Typealias": {
+    "prefix": "typealias",
+    "body": "typealias ${1:Name} = ${2:Type}",
+    "description": "Type alias"
+  },
+  "Inline for": {
+    "prefix": "ifor",
+    "body": [
+      "inline for \\$${1:i} in ${2:0}..${3:n} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Compile-time for loop"
+  },
+  "Inline if": {
+    "prefix": "iif",
+    "body": [
+      "inline if ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Compile-time conditional"
+  },
+  "Inline trace": {
+    "prefix": "itrace",
+    "body": "inline trace \"${0:message}\"",
+    "description": "Compile-time trace"
+  },
+  "Inline assert": {
+    "prefix": "iassert",
+    "body": "inline assert ${1:condition} { \"${0:message}\" }",
+    "description": "Compile-time assertion"
+  },
+  "Alloc": {
+    "prefix": "alloc",
+    "body": "var ${1:ptr} = alloc ${2:Type}(${3:args})",
+    "description": "Memory allocation"
+  },
+  "Drop": {
+    "prefix": "drop",
+    "body": "drop ${1:ptr}",
+    "description": "Memory deallocation"
+  },
+  "Unsafe block": {
+    "prefix": "unsafe",
+    "body": [
+      "unsafe {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Unsafe block"
+  },
+  "Region block": {
+    "prefix": "region",
+    "body": [
+      "region ${1:name} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Memory region block"
+  },
+  "Defer": {
+    "prefix": "defer",
+    "body": [
+      "defer {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Deferred execution"
+  },
+  "Try catch": {
+    "prefix": "trycatch",
+    "body": "${1:expr} catch ${0:fallback}",
+    "description": "Try-catch error recovery"
+  },
+  "Return fail": {
+    "prefix": "rfail",
+    "body": "return fail .${0:Variant}",
+    "description": "Return error variant"
+  },
+  "Launch": {
+    "prefix": "launch",
+    "body": [
+      "launch {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Launch coroutine"
+  },
+  "Flip flop": {
+    "prefix": "flipflop",
+    "body": [
+      "flip {",
+      "\t${1:// first execution}",
+      "} flop {",
+      "\t${0:// second execution}",
+      "}"
+    ],
+    "description": "Alternating execution"
+  },
+  "Platform block": {
+    "prefix": "platform",
+    "body": [
+      "platform {",
+      "\t${1|macos,windows,linux,ios,android,web|} -> {",
+      "\t\t${0}",
+      "\t}",
+      "}"
+    ],
+    "description": "Platform-specific block"
+  },
+  "Println": {
+    "prefix": "println",
+    "body": "println(${0})",
+    "description": "Print with newline"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": "print(${0})",
+    "description": "Print without newline"
+  },
+  "Column": {
+    "prefix": "column",
+    "body": [
+      "Column(${1:modifier}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Column layout"
+  },
+  "Row": {
+    "prefix": "row",
+    "body": [
+      "Row(${1:modifier}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Row layout"
+  },
+  "Text element": {
+    "prefix": "text",
+    "body": "Text(\"${1:text}\", ${2:modifier})",
+    "description": "Text UI element"
+  },
+  "Button element": {
+    "prefix": "button",
+    "body": [
+      "Button(\"${1:label}\", ${2:modifier}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Button UI element"
+  },
+  "Modifier chain": {
+    "prefix": "mod",
+    "body": "Modifier.${1:padding}(${2:16}).${3:background}(\"${4:#fff}\")",
+    "description": "Modifier chain"
+  },
+  "Inject": {
+    "prefix": "inject",
+    "body": "inject ${0:TypeName}",
+    "description": "Dependency injection"
+  },
+  "Isolated": {
+    "prefix": "isolated",
+    "body": "isolated(${0:expr})",
+    "description": "Isolation expression"
+  },
+  "Threadlocal": {
+    "prefix": "threadlocal",
+    "body": "threadlocal var ${1:name}: ${2:Type} = ${0:value}",
+    "description": "Thread-local variable"
+  },
+  "Doc comment": {
+    "prefix": "doc",
+    "body": [
+      "/**",
+      " * ${1:description}",
+      " * @param ${2:name} ${3:description}",
+      " * @return ${4:description}",
+      " */"
+    ],
+    "description": "Documentation comment"
+  },
+  "File annotation": {
+    "prefix": "@file",
+    "body": "@file:${1|Test,Main,Module|}",
+    "description": "File-level annotation"
+  },
+  "Render view": {
+    "prefix": "render",
+    "body": "render(${0:ViewName}())",
+    "description": "Render a view"
+  },
+  "Yield": {
+    "prefix": "yield",
+    "body": "yield ${0:value}",
+    "description": "Yield a value in a flow"
+  },
+  "Await": {
+    "prefix": "await",
+    "body": "await ${0:expr}",
+    "description": "Await an async result"
+  },
+  "Suspend": {
+    "prefix": "suspend",
+    "body": [
+      "suspend func ${1:name}(${2:params}): ${3:ReturnType} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Suspend function"
+  }
+}

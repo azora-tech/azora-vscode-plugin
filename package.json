@@ -1,0 +1,111 @@
+{
+  "name": "azora-lang",
+  "displayName": "Azora Language",
+  "description": "Full language support for the Azora programming language — syntax highlighting, code completion, go-to-definition, hover info, diagnostics, find references, folding, run configurations, document outline, and more.",
+  "version": "0.4.0",
+  "publisher": "azoratech",
+  "author": {
+    "name": "AzoraTech",
+    "url": "https://azora.dev"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azora-tech/azora-vscode-plugin"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "azora",
+    "az",
+    "programming language",
+    "syntax highlighting",
+    "code completion",
+    "go-to-definition",
+    "hover",
+    "intellisense",
+    "diagnostics",
+    "find references",
+    "folding",
+    "run configurations"
+  ],
+  "icon": "icons/azora_logo.png",
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "azora",
+        "aliases": [
+          "Azora",
+          "azora"
+        ],
+        "extensions": [
+          ".az"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/azora_logo.png",
+          "dark": "./icons/azora_logo.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "azora",
+        "scopeName": "source.azora",
+        "path": "./syntaxes/azora.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "azora",
+        "path": "./snippets/azora.json"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "azora",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The azora-build command to execute"
+          }
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[azora]": {
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": "active",
+        "editor.suggest.insertMode": "replace",
+        "editor.semanticHighlighting.enabled": true
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "jest --config jest.config.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@types/jest": "^29.5.0",
+    "typescript": "^5.3.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0"
+  }
+}
