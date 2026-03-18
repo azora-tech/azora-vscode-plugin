@@ -139,7 +139,7 @@ export class AzoraSymbolResolver {
     /**
      * Get members of a type (pack fields, enum variants, scope members, impl methods, etc.)
      */
-    getMembersOf(typeName: string, filePath: string): AzoraSymbol[] {
+    getMembersOf(typeName: string, _filePath: string): AzoraSymbol[] {
         const members: AzoraSymbol[] = [];
 
         const allSymbols = this.getAllSymbols();
@@ -239,7 +239,6 @@ export class AzoraSymbolResolver {
      * Get imports declared in a file and resolve them to file paths.
      */
     getImportsForFile(filePath: string): string[] {
-        const fileSyms = this.symbols.get(filePath) || [];
         const imports: string[] = [];
 
         if (!this.workspaceRoot) { return imports; }
@@ -1541,15 +1540,13 @@ export class AzoraSymbolResolver {
     /**
      * Extract the return type from a function declaration line.
      */
-    private extractReturnType(lines: string[], startLine: number, paramsStr: string): string | undefined {
+    private extractReturnType(lines: string[], startLine: number, _paramsStr: string): string | undefined {
         // Look for ): ReturnType pattern after the params
         // The return type is after the closing paren and a colon
-        const line = lines[startLine];
 
         // Find the closing paren of the params
         let parenCount = 0;
         let foundOpen = false;
-        let closeParenIdx = -1;
 
         for (let i = startLine; i < lines.length && i <= startLine + 5; i++) {
             const l = lines[i];
@@ -1558,7 +1555,6 @@ export class AzoraSymbolResolver {
                 if (l[j] === ')') {
                     parenCount--;
                     if (foundOpen && parenCount === 0) {
-                        closeParenIdx = j;
                         // Look for : after )
                         const rest = l.substring(j + 1).trim();
                         const rtMatch = rest.match(/^:\s*([^\s{=]+(?:![A-Z][a-zA-Z0-9_]*)?)/);

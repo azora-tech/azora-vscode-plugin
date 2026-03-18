@@ -467,7 +467,7 @@ export class AzoraCompletionProvider implements vscode.CompletionItemProvider {
         }
 
         // Add symbols from other parsed workspace files
-        for (const [fp, syms] of this.getOtherFileSymbols(document.uri.fsPath)) {
+        for (const [, syms] of this.getOtherFileSymbols(document.uri.fsPath)) {
             for (const sym of syms) {
                 if (sym.kind === 'impl' || sym.kind === 'bridge' || sym.kind === 'test') { continue; }
                 if (sym.kind === 'field' || sym.kind === 'variant') { continue; }
@@ -711,7 +711,7 @@ export class AzoraCompletionProvider implements vscode.CompletionItemProvider {
     }
 
     /** Returns enum, fail, and slot variant completions. */
-    private getVariantCompletions(document: vscode.TextDocument): vscode.CompletionItem[] {
+    private getVariantCompletions(_document: vscode.TextDocument): vscode.CompletionItem[] {
         const items: vscode.CompletionItem[] = [];
         const allSymbols = this.resolver.getAllSymbols();
 
